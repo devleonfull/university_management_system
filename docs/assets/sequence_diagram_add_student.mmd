@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor User
+    participant V as views.py (View)
+    participant C as controller.py (Controller)
+    participant M as models.py (Model)
+
+    User->>V: Clicks "Add Student"
+    V->>C: callbacks["add_student"]()
+    C->>V: views.show_add_student_form_view(root, callbacks)
+    V-->>User: Renders Add Student Form
+    
+    User->>V: Types Name & Tutor and clicks "Submit"
+    V->>C: callbacks["submit"](student_data)
+    
+    Note over C: vallidate_and_create_student() executes
+    
+    C->>M: current_course.add_student(name, tutor)
+    Note over M: Instantiates Student() and generates assessment records
+    
+    C->>M: current_course.save_to_file()
+    M-->>C: (Data saved to course_data/ folder)
+    
+    C->>C: show_student_list()
+    C->>V: views.show_student_list_view(root, current_course, callbacks)
+    V-->>User: Renders updated Student List View

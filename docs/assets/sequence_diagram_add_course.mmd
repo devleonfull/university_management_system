@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor User
+    participant V as views.py (View)
+    participant C as controller.py (Controller)
+    participant M as models.py (Model)
+
+    User->>V: Clicks "Add New Course" on Home Screen
+    V->>C: triggers callbacks["add_course"]()
+    C->>V: show_add_course_view(root, callbacks)
+    V-->>User: Renders Add Course Form
+    User->>V: Types data and clicks "Submit"
+    V->>C: triggers callbacks["submit"](course_data, assessments_data)
+    
+    Note over C: validate_and_create_course() executes
+    
+    C->>M: new_course = Course(...)
+    C->>M: new_course.save_to_file()
+    M-->>C: Data saved to course_data/ folder
+    
+    C->>V: show_course_list_view(root, courses, callbacks)
+    V-->>User: Renders updated Course List

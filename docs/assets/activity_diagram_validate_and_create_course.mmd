@@ -1,0 +1,33 @@
+flowchart TD
+    %% Nodes
+    Start(((Start)))
+    Extract[Extract Course Number, Title, Professor]
+    CheckBasic{Are basic fields empty?}
+    ShowError[Show Warning: Validation Error]
+    LoopAssessments[Loop: Validate each assessment ID and Weight]
+    CheckWeight{Is total weight exactly 100.0?}
+    CheckDuplicate{Does course already exist?}
+    CreateCourse[Instantiate Course Object]
+    SaveCourse[Save to .pkl file]
+    Success[Show Success Message & Render List]
+    End(((End)))
+
+    %% Flow
+    Start --> Extract
+    Extract --> CheckBasic
+    
+    CheckBasic -- Yes --> ShowError
+    CheckBasic -- No --> LoopAssessments
+    
+    LoopAssessments --> CheckWeight
+    
+    CheckWeight -- No --> ShowError
+    CheckWeight -- Yes --> CheckDuplicate
+    
+    CheckDuplicate -- Yes --> ShowError
+    CheckDuplicate -- No --> CreateCourse
+    
+    CreateCourse --> SaveCourse
+    SaveCourse --> Success
+    Success --> End
+    ShowError --> End

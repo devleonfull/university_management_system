@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant Main as main.py
+    participant C as controller.py
+    participant M as models.py
+    participant V as views.py
+    actor User
+
+    Main->>C: controller.run()
+    
+    Note over C: Initializes tk.Tk() root window
+    
+    C->>C: load_data()
+    loop For each .pkl file in course_data/
+        C->>M: Course.load_from_file(filepath)
+        M-->>C: Returns Course object
+    end
+    
+    C->>V: show_home_view(root, callbacks)
+    V-->>User: Renders Home Dashboard

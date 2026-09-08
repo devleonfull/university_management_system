@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor User
+    participant V as views.py (View)
+    participant C as controller.py (Controller)
+    participant M as models.py (Model)
+
+    User->>V: Clicks on an Assessment (Student Detail View)
+    V->>C: callbacks["select_assessment"](row_idx)
+    C->>V: show_update_mark_view(root, assessment_dict, callbacks)
+    V-->>User: Renders Update Mark Form
+    
+    User->>V: Types new mark and clicks "Submit"
+    V->>C: callbacks["submit"](update_data)
+    
+    Note over C: validate_and_update_mark() executes
+    
+    C->>M: current_student.update_assessment_score(id, mark)
+    M-->>C: (Score updated in memory)
+    
+    %% THE FIXED SECTION IS BELOW %%
+    C->>C: show_student_detail()
+    C->>V: views.show_student_detail_view(...)
+    V-->>User: Renders updated Student Detail View
